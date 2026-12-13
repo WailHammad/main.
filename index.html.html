@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;font-family:Georgia,serif;color:white;background:radial-gradient(ellipse at 50% 35%,#44205f 0,#19072c 48%,#080313 100%);display:grid;place-items:center}
+#stars{position:fixed;inset:0;pointer-events:none}.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.card{position:relative;width:min(94vw,760px);min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:24px 16px;z-index:1}
+h1{font-family:Arial,sans-serif;font-size:clamp(2.2rem,7vw,4.2rem);margin:8px 0;color:#ffe28a;text-shadow:0 0 12px #ffb52e,0 0 35px #ff4b9b;letter-spacing:2px}
+.subtitle{font-size:clamp(1rem,3vw,1.4rem);color:#ffe6fa;margin:4px}
+input{width:min(290px,80vw);padding:12px 14px;border-radius:24px;border:1px solid #ffb7df;background:#fff0fa;color:#421044;font-size:1rem;text-align:center;outline:none}
+button{border:0;border-radius:25px;padding:13px 23px;background:linear-gradient(90deg,#ff4081,#a84dff);color:white;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 5px 22px #ff408166}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.cake{position:relative;width:250px;height:210px;margin:4px auto 0}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border:3px solid #fff0fa;box-shadow:0 0 20px #ff75c8}
+.top{bottom:112px;width:145px;height:48px;border-radius:12px 12px 8px 8px;background:linear-gradient(#ffb4d8,#d94f9c)}
+.middle{bottom:58px;width:195px;height:62px;border-radius:12px 12px 9px 9px;background:linear-gradient(#c77bff,#7b39b2)}
+.bottom{bottom:0;width:235px;height:65px;border-radius:12px 12px 14px 14px;background:linear-gradient(#ff8cae,#c52e75)}
+.icing{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);width:145px;height:16px;border-radius:50%;background:#fff1fa}
+.candle{position:absolute;bottom:157px;width:12px;height:42px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#49d9ff 5px 10px);z-index:2}
+.flame{position:absolute;bottom:198px;width:17px;height:24px;background:radial-gradient(ellipse at 50% 70%,#fff9a8 0 25%,#ff9b27 55%,transparent 70%);filter:drop-shadow(0 0 9px #ffb52e);animation:flicker .35s infinite alternate}
+@keyframes flicker{to{transform:scale(.82) rotate(5deg)}}
+.balloon{position:fixed;width:48px;height:62px;border-radius:50% 50% 45% 45%;opacity:.9;animation:float 7s ease-in-out infinite;z-index:0}
+.balloon:after{content:"";position:absolute;width:1px;height:70px;background:#ffffff88;left:50%;top:60px}
+@keyframes float{50%{transform:translateY(-65px) rotate(7deg)}}
+.wish{font-size:clamp(1.1rem,3vw,1.6rem);color:#ffd8ed;min-height:2em;text-shadow:0 0 12px #ff4b9b}
+.footer{font:13px Arial,sans-serif;color:#d9c4ed}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="balloon" style="left:7%;top:27%;background:#ff4f91"></div>
+<div class="balloon" style="left:18%;top:58%;background:#36d9f5;animation-delay:1s"></div>
+<div class="balloon" style="right:8%;top:25%;background:#ffd84d;animation-delay:2s"></div>
+<div class="balloon" style="right:17%;top:60%;background:#b66cff;animation-delay:3s"></div>
+<canvas id="fx"></canvas>
+<main class="card">
+  <div>
+    <div class="subtitle">A little celebration made just for you</div>
+    <h1>HAPPY BIRTHDAY!</h1>
+    <div class="subtitle">May your day sparkle with joy ✨</div>
+  </div>
+  <div>
+    <input id="person" placeholder="Enter birthday person's name" maxlength="28" aria-label="Birthday person's name">
+    <p><button id="reveal">REVEAL YOUR SURPRISE 🎁</button></p>
+    <div class="wish" id="wish">Wishing you love, laughter &amp; magic!</div>
+  </div>
+  <div class="cake" aria-label="Birthday cake with candles">
+    <div class="candle" style="left:83px"></div><div class="flame" style="left:81px"></div>
+    <div class="candle" style="left:119px"></div><div class="flame" style="left:117px"></div>
+    <div class="candle" style="left:155px"></div><div class="flame" style="left:153px"></div>
+    <div class="tier top"></div><div class="icing"></div><div class="tier middle"></div><div class="tier bottom"></div>
+  </div>
+  <div class="footer">Made with ❤️ and a little bit of code</div>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(1+Math.random()*3)+'px';s.style.animationDelay=Math.random()*2+'s';stars.appendChild(s)}
+document.getElementById('reveal').addEventListener('click',()=>{
+ const n=document.getElementById('person').value.trim()||'MY FRIEND';
+ document.getElementById('wish').textContent=`Dear ${n}, may all your dreams come true! 💖`;
+ burst();
+});
+const c=document.getElementById('fx'),ctx=c.getContext('2d');let bits=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+resize();addEventListener('resize',resize);
+function burst(){for(let j=0;j<5;j++){const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.15+Math.random()*.45),color=['#ffdf70','#ff55a5','#55e7ff','#c77dff'][j%4];for(let i=0;i<45;i++){const a=Math.PI*2*i/45,v=1.5+Math.random()*4;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65,color})}}}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(p=>p.life-->0);for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;ctx.globalAlpha=Math.max(0,p.life/65);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(animate)}
+animate();setInterval(()=>{if(Math.random()<.7)burst()},2400);
+</script>
+</body>
+</html>
